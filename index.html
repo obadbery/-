@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حمد — إضافة بتفكّرك بذكر الله</title>
+<meta name="description" content="حمد إضافة للمتصفح بتفكّرك بالأذكار ومواعيد الأذان، وبتفتحلك يومك: مهام الشغل، والصلوات، والورد القرآني. ببلاش.">
+<meta property="og:title" content="حمد — إضافة بتفكّرك بذكر الله">
+<meta property="og:description" content="أذكار وأذان ومهام يومك في صفحة واحدة أول ما تفتح المتصفح. ببلاش.">
+<meta property="og:image" content="images/screenshot-3-adhan.png">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Aref+Ruqaa:wght@700&display=swap">
+<style>
+  :root { --bg: #141C1B; --card: #1F2B29; --line: #33423F; --cream: #F4F1EA; --soft: #B7C6BF; --orange: #E2703A; --teal: #2F4846; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font-family: 'Alexandria', 'Segoe UI', Tahoma, sans-serif; color: var(--cream); line-height: 1.7;
+    background: linear-gradient(172deg, #3E5956 0%, #5A4636 420px, var(--bg) 760px) no-repeat, var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+  h1, h2, h3, p { margin: 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 56px 0 40px; }
+  .name { font-family: 'Aref Ruqaa', serif; font-size: clamp(64px, 12vw, 110px); line-height: 1; }
+  .tag { font-size: clamp(19px, 3vw, 24px); font-weight: 600; margin-top: 12px; max-width: 560px; }
+  .sub { color: var(--soft); margin-top: 8px; font-size: 16px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 16px; background: var(--orange); color: #1A0F08; font-weight: 800; font-size: 18px; text-decoration: none; }
+  .btn:hover { filter: brightness(1.06); }
+  .ver { color: var(--soft); font-size: 14px; }
+  .char { width: 200px; }
+  .char svg { display: block; overflow: visible; }
+  .note { background: #4A2A1D; color: #F7D2BF; border-radius: 14px; padding: 12px 16px; margin-top: 18px; font-size: 15px; }
+  section { margin-top: 44px; }
+  h2 { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 12px; background: var(--teal); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+  .steps b { display: block; font-size: 18px; }
+  .steps p { color: var(--soft); font-size: 15px; margin-top: 4px; }
+  code { background: #0E1514; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; direction: ltr; display: inline-block; color: var(--cream); }
+  .copy { margin-inline-start: 8px; min-height: 36px; border-radius: 10px; border: 1px solid #55625F; background: transparent; color: var(--cream); font: inherit; font-size: 14px; padding: 0 12px; cursor: pointer; }
+  .feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .feat div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .feat b { color: var(--orange); font-size: 17px; }
+  .feat p { color: var(--soft); font-size: 15px; margin-top: 4px; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots img { width: min(640px, 86vw); flex: none; border-radius: 14px; border: 1px solid var(--line); scroll-snap-align: start; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+  details p { color: var(--soft); margin-top: 8px; font-size: 15px; }
+  footer { margin-top: 48px; color: var(--soft); font-size: 14px; text-align: center; }
+  footer a, details a { color: var(--cream); }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; padding-top: 36px; } .char { width: 140px; grid-row: 1; } .feat { grid-template-columns: 1fr; } }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  .char { animation: float 3.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .char { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1 class="name">حمد</h1>
+      <p class="tag">بيفكّرك بذكر الله ومواعيد الأذان، وبيفتحلك يومك: مهام الشغل، والصلوات، والورد.</p>
+      <p class="sub">إضافة للمتصفح على اللاب · ببلاش · بياناتك بتفضل على جهازك</p>
+      <div class="cta">
+        <a class="btn" href="hamd-extension.zip" download>نزّل حمد</a>
+        <span class="ver">النسخة ٠.٤.٠ · كروم، إيدج، بريف، أوبرا</span>
+      </div>
+      <p class="note" id="browserNote" hidden></p>
+    </div>
+    <div class="char" aria-hidden="true">
+      <svg viewBox="0 0 200 240" width="100%">
+        <circle cx="100" cy="40" r="24" fill="#E2703A" opacity=".35"/><circle cx="100" cy="40" r="15" fill="#E2703A"/>
+        <path d="M150 160 Q172 140 170 116" fill="none" stroke="#8FA79A" stroke-width="9" stroke-linecap="round"/>
+        <path d="M88 80 Q100 60 112 80 L168 178 Q177 197 156 200 L126 200 Q117 200 111 192 L100 176 L89 192 Q83 200 74 200 L44 200 Q23 197 32 178 Z" fill="#B0C4B8"/>
+        <ellipse cx="86" cy="142" rx="8.5" ry="12" fill="#0B1416"/><ellipse cx="114" cy="142" rx="8.5" ry="12" fill="#0B1416"/>
+        <ellipse cx="100" cy="164" rx="5" ry="4" fill="#0B1416"/>
+      </svg>
+    </div>
+  </header>
+
+  <section aria-labelledby="how">
+    <h2 id="how">تسطّبه إزاي (دقيقتين)</h2>
+    <ol class="steps">
+      <li><div><b>نزّل الملف وفك ضغطه</b><p>دوس «نزّل حمد» اللي فوق. بعد ما ينزل، اعمل كليك يمين على الملف واختار <strong>Extract All</strong> (استخراج الكل)، واختار مكان ثابت زي «المستندات». ماتمسحش الفولدر بعد كده.</p></div></li>
+      <li><div><b>افتح صفحة الإضافات</b><p>انسخ اللي جاي ده وحطه في شريط العنوان ودوس Enter:<br><code id="extUrl">chrome://extensions</code><button class="copy" type="button" data-copy="extUrl">انسخ</button><br>لو بتستخدم إيدج: <code id="edgeUrl">edge://extensions</code><button class="copy" type="button" data-copy="edgeUrl">انسخ</button></p></div></li>
+      <li><div><b>شغّل Developer mode</b><p>في الركن اللي فوق في صفحة الإضافات فيه مفتاح مكتوب جنبه <strong>Developer mode</strong>. دوس عليه لحد ما يتلوّن.</p></div></li>
+      <li><div><b>دوس Load unpacked واختار الفولدر</b><p>هيظهر زرار <strong>Load unpacked</strong>. دوس عليه، واختار الفولدر اللي فكيته، ودوس Select Folder. لو ظهرتلك رسالة «Manifest file is missing»، ادخل جوه الفولدر خطوة وجرّب تاني.</p></div></li>
+      <li><div><b>افتح تاب جديد واختار مدينتك</b><p>لو المتصفح سألك عن صفحة التاب الجديد، دوس <strong>Keep it</strong>. هتلاقي حمد بيسلّم عليك. تحت في الصفحة دوس «الإعدادات»، واختار مدينتك، ودوس حفظ.</p></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="what">
+    <h2 id="what">بيعمل إيه</h2>
+    <div class="feat">
+      <div><b>الأذان</b><p>رسالة قبل الأذان فيها ميعاده والوقت الفاضل عليه، وزرار «صلّيت» وقت الأذان، وعدّاد على أيقونة الإضافة.</p></div>
+      <div><b>الأذكار</b><p>أذكار وأدعية بتطلعلك فوق أي موقع كل قد ما انت تحب، وأذكار الصباح والمساء والنوم، وعدّاد تسبيح.</p></div>
+      <div><b>يومك</b><p>أول ما تفتح تاب جديد: مهام شغلك، وصلواتك، والورد القرآني مقسّم زي ما تحب، وآخر ٧ أيام.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="see">
+    <h2 id="see">شكله</h2>
+    <div class="shots" tabindex="0" aria-label="صور من الإضافة">
+      <img src="images/screenshot-3-adhan.png" alt="رسالة حمد قبل أذان العصر فوق موقع" loading="lazy">
+      <img src="images/screenshot-1-work.png" alt="صفحة يومك: مواقيت الصلاة ومهام الشغل" loading="lazy">
+      <img src="images/screenshot-2-deen.png" alt="ورقة المهام الدينية والورد القرآني" loading="lazy">
+      <img src="images/screenshot-4-dhikr.png" alt="رسالة تسبيح فيها عدّاد" loading="lazy">
+      <img src="images/screenshot-5-wird-week.png" alt="الورد وآخر ٧ أيام" loading="lazy">
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">أسئلة</h2>
+    <details><summary>المتصفح بيطلّع تحذير عن Developer mode، أعمل إيه؟</summary><p>ده طبيعي في أي إضافة متسطّبة من ملف مش من المتجر. اقفل التحذير عادي، والإضافة هتفضل شغّالة.</p></details>
+    <details><summary>إزاي أجيب النسخة الجديدة لما تنزل؟</summary><p>نزّل الملف تاني من الصفحة دي، وفك ضغطه مكان الفولدر القديم (استبدل الملفات). بعدين افتح صفحة الإضافات ودوس على علامة التحديث ↻ اللي في كارت حمد. مهامك وسجلّك مش هيتمسحوا.</p></details>
+    <details><summary>بيشتغل على الموبايل؟</summary><p>الإضافة للاب بس، لأن متصفحات الموبايل مش بتقبل إضافات.</p></details>
+    <details><summary>بياناتي بتروح فين؟</summary><p>كل حاجة بتتحفظ على جهازك بس، ومفيش أي حاجة بتتبعت لأي حد. <a href="privacy.html">سياسة الخصوصية</a>.</p></details>
+  </section>
+
+  <footer><p>حمد · ببلاش لوجه الله</p></footer>
+</main>
+<script>
+{
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'اتنسخ ✓'; } catch (e) { b.textContent = 'انسخه بإيدك'; }
+      setTimeout(() => { b.textContent = 'انسخ'; }, 2000);
+    });
+  }
+  const ua = navigator.userAgent, note = document.getElementById('browserNote');
+  if (/Android|iPhone|iPad/i.test(ua)) { note.hidden = false; note.textContent = 'انت فاتح من الموبايل. الإضافة بتشتغل على اللاب بس، فابعت اللينك ده لنفسك وافتحه من اللاب.'; }
+  else if (/Firefox\//.test(ua)) { note.hidden = false; note.textContent = 'الإضافة لسه مش متاحة على فايرفوكس. افتح الصفحة دي من كروم أو إيدج.'; }
+  else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) { note.hidden = false; note.textContent = 'الإضافة مش بتشتغل على سفاري. افتح الصفحة دي من كروم أو إيدج.'; }
+}
+</script>
+</body>
+</html>
